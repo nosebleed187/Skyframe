@@ -1,95 +1,76 @@
 # Примитивы
 
-**Статус: в работе**
+**Черновик** · Сверено с Figma 13 декабря 2026 года. [Отступы](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=88-67) · [Скругления](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=89-224) · [Размеры](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=93-512) · [Типографика](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=77-725)
 
-Примитивы — исходные шкалы значений. Они помогают задавать единые шаги, но сами по себе не говорят, где использовать конкретное значение. В компонентах по возможности используйте семантические переменные.
+## Шаг и шкалы
 
-## Шкалы
+Один суперпиксель равен 4 px. Для промежутка между слоями используйте spacing, для углов — radius, для размеров элементов — size-unit. Например, в карточке с отступом 16 px и радиусом 16 px понадобятся две переменные — `spacing.4` и `radius.4`.
 
-| Шкала | Для чего нужна | Статус |
-|---|---|---|
-| Цвет | Цветовые и нейтральные ряды | Предложение; значения выбраны частично |
-| Отступы | Расстояния между элементами и внутри компонентов | Предложение; шкала не выбрана |
-| Типографика | Семейство, размер, насыщенность и высота строки | Onest, 19 стилей в Figma |
-| Скругления | Радиусы углов | Предложение; шкала не выбрана |
-| Толщина границ | Обводки и разделители | Предложение; шкала не выбрана |
-| Тени | Глубина и порядок слоёв | Предложение; правила не описаны |
-| Размеры | Типовые размеры контролов и иконок | Предложение; шкала не выбрана |
-| Анимация | Длительность и характер движения | Предложение; значения не выбраны |
-| Прозрачность | Шаги прозрачности | Предложение; шкала не выбрана |
-| Контрольные ширины | Пороги адаптивной компоновки | Предложение; значения не выбраны |
+В таблице показаны все доступные шаги device. Прочерк означает, что такой переменной нет. Для отступов после 48 px следующий шаг — 64 px. Полушаги 3½ и 4½ в size-unit дают кегли 14 и 18 px.
 
-## Правила шкал
+| px | spacing | radius | size-unit |
+| --- | --- | --- | --- |
+| 0 | `spacing.0` | `radius.0` | — |
+| 4 | `spacing.1` | `radius.1` | `size-unit.1` |
+| 8 | `spacing.2` | `radius.2` | `size-unit.2` |
+| 12 | `spacing.3` | `radius.3` | `size-unit.3` |
+| 14 | — | — | `size-unit.3½` |
+| 16 | `spacing.4` | `radius.4` | `size-unit.4` |
+| 18 | — | — | `size-unit.4½` |
+| 20 | `spacing.5` | `radius.5` | `size-unit.5` |
+| 24 | `spacing.6` | `radius.6` | `size-unit.6` |
+| 28 | `spacing.7` | `radius.7` | `size-unit.7` |
+| 32 | `spacing.8` | `radius.8` | `size-unit.8` |
+| 36 | `spacing.9` | `radius.9` | `size-unit.9` |
+| 40 | `spacing.10` | `radius.10` | `size-unit.10` |
+| 44 | `spacing.11` | — | `size-unit.11` |
+| 48 | `spacing.12` | — | `size-unit.12` |
+| 52 | — | — | `size-unit.13` |
+| 56 | — | — | `size-unit.14` |
+| 60 | — | — | `size-unit.15` |
+| 64 | `spacing.16` | — | `size-unit.16` |
+| 68 | — | — | `size-unit.17` |
+| 72 | — | — | `size-unit.18` |
+| 76 | — | — | `size-unit.19` |
+| 80 | — | — | `size-unit.20` |
+| 1000 | — | `radius.full` | — |
 
-- Определяйте каждую шкалу один раз и переиспользуйте её.
-- Проверяйте соседние значения на реальных макетах; не добавляйте шаги без конкретной задачи.
-- Указывайте единицы измерения и правила округления.
-- Не привязывайте исходное значение к внешнему виду одного компонента.
-- Добавляйте шаг, только если существующих значений недостаточно.
-
-## Отступы
-
-Шкала отступов должна покрывать плотные контролы, обычные блоки содержимого и большие промежутки между разделами. Базовый шаг и значения пока не выбраны.
+У `radius.full` значение 1000 px. Используйте его для круглых аватаров и капсул. Для [кнопки](../components/button.md) радиус зависит от размера и сохраняется при растяжении. Сглаживание углов — 60%.
 
 ## Типографика
 
-В [таблице стилей в Figma](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe?node-id=77-725) кегль и высота строки указаны в шагах и пикселях. Один шаг равен 4 px. Для кеглей 14 и 18 px есть полушаги 3½ и 4½.
+В Skyframe 19 текстовых стилей Onest. Regular соответствует 400, Medium — 500. Основной текст — `text/body`, 18/24 px. В таблице приведены точные имена стилей Figma. Пути привязок указаны относительно группы `typography` коллекции device.
 
-В коллекции `device` переменные из группы `typography` ссылаются на `size-unit`. Например, у крупного заголовка кегль задан через `font-size/8` → `size-unit/8` (32 px), высота строки — через `line-height/text/10` → `size-unit/10` (40 px). Во всех четырёх режимах используются одинаковые значения.
+| Стиль | Начертание | Кегль / строка, px | Трекинг | Кегль | Высота строки |
+| --- | --- | --- | --- | --- | --- |
+| `title/large title` | Medium | 32 / 40 | -2% | `font-size.8` | `line-height.text.10` |
+| `title/title 1` | Medium | 28 / 36 | -2% | `font-size.7` | `line-height.text.9` |
+| `title/title 2` | Medium | 24 / 32 | -2% | `font-size.6` | `line-height.text.8` |
+| `title/title 3` | Medium | 20 / 24 | -2% | `font-size.5` | `line-height.compact.6` |
+| `text/headline` | Medium | 18 / 24 | 0% | `font-size.4½` | `line-height.text.6` |
+| `text/body` | Regular | 18 / 24 | 0% | `font-size.4½` | `line-height.text.6` |
+| `text/callout` | Regular | 16 / 20 | 0% | `font-size.4` | `line-height.compact.5` |
+| `text/callout medium` | Medium | 16 / 20 | 0% | `font-size.4` | `line-height.compact.5` |
+| `text/subheadline` | Regular | 14 / 20 | 0% | `font-size.3½` | `line-height.text.5` |
+| `text/subheadline medium` | Medium | 14 / 20 | 0% | `font-size.3½` | `line-height.text.5` |
+| `metadata/footnote` | Regular | 14 / 16 | 0% | `font-size.3½` | `line-height.compact.4` |
+| `metadata/footnote medium` | Medium | 14 / 16 | 0% | `font-size.3½` | `line-height.compact.4` |
+| `metadata/caption 1` | Regular | 12 / 16 | 0% | `font-size.3` | `line-height.text.4` |
+| `metadata/caption 2` | Medium | 12 / 16 | 0% | `font-size.3` | `line-height.text.4` |
+| `numeric/large` | Medium | 40 / 48 | 0 px | `font-size.10` | `line-height.text.12` |
+| `numeric/title` | Medium | 32 / 40 | 0 px | `font-size.8` | `line-height.text.10` |
+| `numeric/primary` | Medium | 20 / 24 | 0 px | `font-size.5` | `line-height.compact.6` |
+| `numeric/body` | Regular | 18 / 24 | 0 px | `font-size.4½` | `line-height.text.6` |
+| `numeric/small` | Regular | 14 / 20 | 0 px | `font-size.3½` | `line-height.text.5` |
 
-| Стиль | Кегль | Высота строки | Кегль / строка, px |
-|---|---|---|---|
-| `title/large title` | `font-size/8` | `line-height/text/10` | 32 / 40 |
-| `title/title 1` | `font-size/7` | `line-height/text/9` | 28 / 36 |
-| `title/title 2` | `font-size/6` | `line-height/text/8` | 24 / 32 |
-| `title/title 3` | `font-size/5` | `line-height/compact/6` | 20 / 24 |
-| `text/headline` | `font-size/4½` | `line-height/text/6` | 18 / 24 |
-| `text/body` | `font-size/4½` | `line-height/text/6` | 18 / 24 |
-| `text/callout` | `font-size/4` | `line-height/compact/5` | 16 / 20 |
-| `text/callout medium` | `font-size/4` | `line-height/compact/5` | 16 / 20 |
-| `text/subheadline` | `font-size/3½` | `line-height/text/5` | 14 / 20 |
-| `text/subheadline medium` | `font-size/3½` | `line-height/text/5` | 14 / 20 |
-| `metadata/footnote` | `font-size/3½` | `line-height/compact/4` | 14 / 16 |
-| `metadata/footnote medium` | `font-size/3½` | `line-height/compact/4` | 14 / 16 |
-| `metadata/caption 1` | `font-size/3` | `line-height/text/4` | 12 / 16 |
-| `metadata/caption 2` | `font-size/3` | `line-height/text/4` | 12 / 16 |
+### Числа и суммы
 
-У заголовков и обычного текста отдельные переменные семейства шрифта — `font/display` и `font/text`. Обе указывают на Onest. Насыщенность задают переменные `font-weight` (400 и 500). Трекинг задан в самих стилях и составляет −2% у заголовков и 0% у обычного текста.
-
-Чтобы сменить размер одного стиля, выберите другую привязку. Изменение самого `size-unit` затронет все связанные переменные.
-
-### Числовые стили
-
-[Образцы numeric в Figma](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe?node-id=127-279)
-
-| Стиль | Применение | Кегль | Высота строки | Размер / строка, px | Насыщенность |
-|---|---|---|---|---|---|
-| `numeric/large` | Общий баланс | `font-size/10` | `line-height/text/12` | 40 / 48 | 500 |
-| `numeric/title` | Сумма перевода | `font-size/8` | `line-height/text/10` | 32 / 40 | 500 |
-| `numeric/primary` | Баланс карты | `font-size/5` | `line-height/compact/6` | 20 / 24 | 500 |
-| `numeric/body` | Сумма операции | `font-size/4½` | `line-height/text/6` | 18 / 24 | 400 |
-| `numeric/small` | Проценты и курсы | `font-size/3½` | `line-height/text/5` | 14 / 20 | 400 |
-
-В коллекции `device` группа `typography` содержит отдельные переменные для чисел.
-
-- `font/numeric` — Onest.
-- `font-weight/numeric/regular` и `font-weight/numeric/medium` — 400 и 500.
-- `letter-spacing/numeric` — 0 px для всех пяти стилей.
-
-Кегль и высота строки используют общую шкалу. Например, у `numeric/large` это 10 и 12 шагов по 4 px.
+У пяти стилей numeric отдельная ветка семейства и насыщенности, а `typography.letter-spacing.numeric` равен 0 px. Для крупных сумм используйте `numeric/large`, для суммы в строке — `numeric/body`.
 
 Для списков сумм и меняющихся показателей используйте табличные цифры. В браузере включите `font-variant-numeric: tabular-nums`. В Figma проверьте настройку OpenType `tnum` отдельно. Она не привязана к переменной трекинга.
 
 Для проверки сравните ширину строк «11 111,11 ₽» и «88 888,88 ₽» при одинаковом начертании. При включённых табличных цифрах она совпадает.
 
-## Скругления, тени и анимация
+## Связанные разделы
 
-Эти параметры должны помогать читать иерархию интерфейса, а не отвлекать от неё. Значения и правила будут описаны после выбора визуального направления.
-
-## Что ещё нужно решить
-
-- базовый шаг и шкалу отступов;
-- радиусы и толщину границ;
-- правила теней;
-- длительность и характер анимации;
-- платформы и форматы экспорта.
+[Цветовые примитивы atlas](color-palette.md) · [Привязки типографики и сетка](variables.md). Для теней и анимации отдельные шкалы в текущих коллекциях не заданы.

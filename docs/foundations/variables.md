@@ -1,71 +1,100 @@
 # Переменные
 
-**Статус: предложение**
+**Черновик** · Сверено с Figma 13 декабря 2026 года. [Файл Skyframe](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=74-62)
 
-Переменные — именованные значения, которые можно повторно использовать и менять в одном месте. В Figma они связывают визуальные решения с библиотекой; позже их можно связать с кодом.
+В Figma 186 локальных переменных. В документации путь записан через точку. Например, `background.brand-solid` соответствует `background/brand-solid` в коллекции theme.
 
-## Уровни переменных
+| Коллекция | Количество | Режимы | Что меняется |
+|---|---:|---|---|
+| theme | 100 | daylight, moonlight | [Цвета поверхностей, текста и обводок, эффекты](color-palette.md) |
+| device | 82 | mobile, tablet-portrait, tablet-landscape, desktop | Размер экрана, сетка, шкалы и типографика |
+| platform | 4 | android, apple, web | Размеры телефона и стороны планшета |
 
-### Примитивы
+## Как переключить экран
 
-Хранят исходное значение без указания назначения.
+Выберите родительский фрейм и задайте режимы коллекций. Например, для iPhone выберите mobile и apple. Фрейм с привязками ниже получит ширину 375 px и минимальную высоту 812 px. При смене device на tablet-portrait платформа останется apple, а размеры станут 744 × 1133 px.
 
-Примеры путей:
+1. Свяжите Width с `size-class.width` из device.
+2. Для растущего по содержимому фрейма Auto Layout задайте Min height через `size-class.min-height`. Минимум не ограничивает рост. Для фиксированного экрана эту переменную можно привязать к Height.
+3. Примените стиль `grid/adaptive`. При смене режима проверьте поля и колонки.
+4. Если вложенный фрейм не реагирует, проверьте локально заданный режим и привязки размеров.
 
-- `primitive/color/blue/500`
-- `primitive/space/4`
-- `primitive/radius/medium`
-- `size-unit/8`
+### Итоговые размеры
 
-### Семантические переменные
+Ширина × минимальная высота в пикселях. Значения рассчитаны по ссылкам в Figma.
 
-Объясняют, какую роль значение играет в интерфейсе. Компоненты должны в первую очередь использовать их, а не примитивы.
+| device | android | apple | web |
+| --- | --- | --- | --- |
+| mobile | 360 × 640 | 375 × 812 | 360 × 810 |
+| tablet-portrait | 800 × 1280 | 744 × 1133 | 768 × 1024 |
+| tablet-landscape | 1280 × 800 | 1133 × 744 | 1024 × 768 |
+| desktop | 1440 × 900 | 1440 × 900 | 1440 × 900 |
 
-Примеры путей:
+### Источники в platform
 
-- `semantic/color/text/primary`
-- `semantic/color/surface/default`
-- `semantic/color/border/subtle`
-- `semantic/space/control/medium`
+| Переменная | android | apple | web |
+| --- | --- | --- | --- |
+| `size-class.mobile.width` | 360 | 375 | 360 |
+| `size-class.mobile.min-height` | 640 | 812 | 810 |
+| `size-class.tablet.short-side` | 800 | 744 | 768 |
+| `size-class.tablet.long-side` | 1280 | 1133 | 1024 |
 
-### Переменные компонентов
+### Связи в device
 
-Нужны для решения, которое относится к одному компоненту и не выражается общей семантической ролью.
+В альбомной ориентации длинная сторона планшета становится шириной. На desktop оба размера заданы числами и одинаковы для всех платформ.
 
-Примеры путей:
+| Переменная | mobile | tablet-portrait | tablet-landscape | desktop |
+| --- | --- | --- | --- | --- |
+| `size-class.width` | `size-class.mobile.width` | `size-class.tablet.short-side` | `size-class.tablet.long-side` | 1440 |
+| `size-class.min-height` | `size-class.mobile.min-height` | `size-class.tablet.long-side` | `size-class.tablet.short-side` | 900 |
 
-- `component/button/primary/background/default`
-- `component/input/border/focus`
+### Сетка
 
-Используйте такие переменные умеренно. Если одна роль нужна нескольким компонентам, вынесите её на семантический уровень.
+| Режим | Колонки | Поля, px | Промежутки, px |
+| --- | --- | --- | --- |
+| mobile | 4 · `spacing.1` | 16 · `spacing.4` | 12 · `spacing.3` |
+| tablet-portrait | 8 · `spacing.2` | 24 · `spacing.6` | 16 · `spacing.4` |
+| tablet-landscape | 12 · `spacing.3` | 32 · `spacing.8` | 16 · `spacing.4` |
+| desktop | 12 · `spacing.3` | 64 · `spacing.16` | 24 · `spacing.6` |
 
-## Правила именования
+У `grid.columns` ссылка на spacing задаёт количество колонок. У `grid.margin` и `grid.gutter` результат измеряется в пикселях. [Сетка в Figma](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=94-88).
 
-- В Figma используйте строчные имена и группы, разделённые косой чертой.
-- Называйте переменную по её назначению, а не по HEX-коду или внешнему виду.
-- Не сокращайте слова без необходимости и не смешивайте несколько понятий в одном сегменте.
-- Используйте одинаковые названия размеров в разных коллекциях.
-- Не включайте название темы в имя, если различия можно задать режимами Figma.
-- Сохраняйте смысл имени, даже если исходное значение изменилось.
+## Остальные переменные device
 
-## Коллекции и режимы
+Шкалы spacing, radius и size-unit перечислены в [примитивах](primitives.md). Ниже все привязки типографики. В четырёх режимах значения совпадают.
 
-[Шкала типографики](primitives.md#типографика) уже настроена в коллекции `device`. Общая структура коллекций ещё обсуждается. Предлагается разделить примитивы, семантические переменные и настройки компонентов. Светлая и тёмная темы должны быть режимами нужной семантической коллекции, а не отдельными наборами с несвязанными названиями.
+| Переменная | Источник или значение | Результат |
+| --- | --- | --- |
+| `typography.font.display` | Onest | Onest |
+| `typography.font-weight.display.regular` | 400 | 400 |
+| `typography.font-weight.display.medium` | 500 | 500 |
+| `typography.font.text` | Onest | Onest |
+| `typography.font-weight.text.regular` | 400 | 400 |
+| `typography.font-weight.text.medium` | 500 | 500 |
+| `typography.font-size.3` | `size-unit.3` | 12 px |
+| `typography.line-height.text.4` | `size-unit.4` | 16 px |
+| `typography.font-size.3½` | `size-unit.3½` | 14 px |
+| `typography.line-height.text.5` | `size-unit.5` | 20 px |
+| `typography.font-size.4` | `size-unit.4` | 16 px |
+| `typography.line-height.compact.5` | `size-unit.5` | 20 px |
+| `typography.font-size.4½` | `size-unit.4½` | 18 px |
+| `typography.line-height.text.6` | `size-unit.6` | 24 px |
+| `typography.font-size.5` | `size-unit.5` | 20 px |
+| `typography.line-height.compact.6` | `size-unit.6` | 24 px |
+| `typography.font-size.6` | `size-unit.6` | 24 px |
+| `typography.line-height.text.8` | `size-unit.8` | 32 px |
+| `typography.font-size.7` | `size-unit.7` | 28 px |
+| `typography.line-height.text.9` | `size-unit.9` | 36 px |
+| `typography.font-size.8` | `size-unit.8` | 32 px |
+| `typography.line-height.text.10` | `size-unit.10` | 40 px |
+| `typography.line-height.compact.4` | `size-unit.4` | 16 px |
+| `typography.font.numeric` | Onest | Onest |
+| `typography.font-weight.numeric.regular` | 400 | 400 |
+| `typography.font-weight.numeric.medium` | 500 | 500 |
+| `typography.letter-spacing.numeric` | 0 | 0 px |
+| `typography.font-size.10` | `size-unit.10` | 40 px |
+| `typography.line-height.text.12` | `size-unit.12` | 48 px |
 
-## Связи между переменными
+## При изменении переменных
 
-По возможности связывайте уровни через алиасы:
-
-- семантические переменные ссылаются на примитивы;
-- переменные компонентов ссылаются на семантические;
-- компоненты используют семантические переменные или переменные компонентов.
-
-Прямое значение допустимо, если этого требует Figma или оно действительно уникально. Зафиксируйте причину.
-
-## Жизненный цикл
-
-У каждой переменной должен быть статус: предложение, черновик, на проверке, утверждена, устаревает или удалена. Перед выводом переменной из использования укажите замену и порядок перехода.
-
-## Значения и экспорт
-
-Значения для всех 19 текстовых стилей приведены в таблице типографики. Формат экспорта и названия для платформ пока не определены. Их добавят после выбора основ и целевых платформ.
+Перед удалением проверьте ссылки в других переменных, стилях и слоях. При переименовании сохраните существующую переменную и обновите пути в документации. Если меняется смысл или единица измерения, опишите переход для старых макетов. Правила экспорта в код пока не зафиксированы.

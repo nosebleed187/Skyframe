@@ -1,167 +1,111 @@
 # Цветовая палитра
 
-**Статус: черновик · примитивы уже добавлены в Figma**
+**Черновик** · Сверено с Figma 13 декабря 2026 года. [Палитра](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=12-2) · [Семантические цвета](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=74-62)
 
-В коллекции **Base** собраны исходные цвета Skyframe. На странице в Figma можно сравнить каждый оттенок на светлом и тёмном фоне.
+В коллекции **theme** 100 переменных. Из них 58 задают исходные цвета, 41 описывает цвет по назначению, одна задаёт радиус размытия. Основной синий Skyframe — `atlas.brand-blue-velvet.600` (`#2056DF`).
 
-Страница в Figma: [Цветовая палитра](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Untitled?node-id=12-4)
+## Как выбрать цвет
 
-## Состав
+- Экран — `terrain.terrain`, карточка — `terrain.on-terrain`, поле внутри неё — `terrain.inset`. Для второго уровня карточек в документации есть `terrain.terrain-supplementary`.
+- Основной текст и иконки — `content.primary`, пояснения — `content.secondary`. На сплошной брендовой заливке используйте `content.on-brand`.
+- Для сообщения об ошибке подойдут `background.negative-soft` и `content.negative`. Напишите, что произошло и как исправить ввод.
 
-В коллекции шесть шкал и **68 цветовых переменных**: Blue, Orange, Red, Success, Graphite и Gray. В цветных шкалах используются шаги от 50 до 950. У серой шкалы шаги от 0 до 1000: 0 — белый, 1000 — почти чёрный. Путь переменной строится по схеме `семейство/тон`, например `blue/600`. При экспорте в код используется имя `--skyframe-blue-600`.
+## Примитивы atlas
 
-Это исходные значения палитры. Семантических переменных для **Surface**, текста, границ и обратной связи пока нет. Ниже приведены варианты, с которых можно начать; их нужно проверить на реальных компонентах и темах.
+Значения одинаковы в daylight и moonlight. Выберите столбец и шаг, чтобы получить имя переменной. Например, строка 600 в столбце gunmetal даёт `atlas.gunmetal.600`. Прочерк означает, что шага нет в Figma.
 
-## Как построена синяя шкала
+| Шаг | brand-blue-velvet | deep-terracotta | deep-carmine | belgium-mint | gunmetal |
+| --- | --- | --- | --- | --- | --- |
+| constant-white | — | — | — | — | `#FFFFFF` |
+| 50 | `#F5F8FF` | `#FFF9F5` | `#FFF5F5` | `#F6FEF9` | `#F7F9FC` |
+| 100 | `#E5EDFF` | `#FFF1E5` | `#FFE7E5` | `#E8FCF1` | `#EEF2F7` |
+| 200 | `#CCDAFF` | `#FFE3CC` | `#FFCFCC` | `#D2F9E3` | `#DDE4ED` |
+| 300 | `#A3BDFF` | `#FFCDA3` | `#FFA9A3` | `#AEF4CC` | `#C5CEDA` |
+| 400 | `#759CFF` | `#FFB375` | `#FF7E75` | `#87EDB3` | `#9EAABA` |
+| 500 | `#4979F3` | `#F99543` | `#EF584D` | `#58E495` | `#78869A` |
+| 600 | `#2056DF` | `#F0740F` | `#E3291C` | `#24DB73` | `#5B687A` |
+| 700 | `#1D46AF` | `#BC5D10` | `#B1251B` | `#1FAD5C` | `#414D5E` |
+| 800 | `#173582` | `#8A460F` | `#821E17` | `#188146` | `#2C3746` |
+| 900 | `#112455` | `#5A2F0C` | `#551611` | `#11552F` | `#1B2532` |
+| 950 | `#0C1837` | `#381F0A` | `#360F0D` | `#0C361E` | `#111923` |
+| 975 | — | — | — | — | `#101622` |
+| constant-black | — | — | — | — | `#090E14` |
 
-Синяя шкала построена в HSL вокруг сапфирового оттенка **223°**. Светлота снижается неравномерно: светлые тона меняются мягко, тёмные — заметнее. В глубоких оттенках постепенно уменьшается насыщенность, чтобы синий не выглядел неоновым.
+## Семантические переменные
 
-| Тон | Целевой H | Целевая S | Целевая L |
-|---:|---:|---:|---:|
-| 50 | 223° | 100% | 98% |
-| 100 | 223° | 100% | 95% |
-| 200 | 223° | 100% | 90% |
-| 300 | 223° | 100% | 82% |
-| 400 | 223° | 100% | 73% |
-| 500 | 223° | 88% | 62% |
-| 600 | 223° | 75% | 50% |
-| 700 | 223° | 72% | 40% |
-| 800 | 223° | 70% | 30% |
-| 900 | 223° | 67% | 20% |
-| 950 | 223° | 65% | 13% |
+В каждой ячейке указаны источник и итоговый цвет. Если цвет задан напрямую, приведено только значение. Процент показывает непрозрачность слоя. HEX округлён до 8 бит на канал.
 
-В таблицах ниже указаны **округлённые значения HSL для итоговых HEX-цветов**. Они могут немного отличаться от целевой кривой: цвет записан через целые значения каналов RGB.
+### Поверхности
 
-## Цветовые значения
+| Переменная | daylight | moonlight |
+| --- | --- | --- |
+| `terrain.terrain` | `atlas.gunmetal.100` · `#EEF2F7` | `atlas.gunmetal.950` · `#111923` |
+| `terrain.on-terrain` | `atlas.gunmetal.constant-white` · `#FFFFFF` | `atlas.gunmetal.900` · `#1B2532` |
+| `terrain.inset` | `atlas.gunmetal.100` · `#EEF2F7` | `atlas.gunmetal.800` · `#2C3746` |
+| `terrain.terrain-fog` | `atlas.gunmetal.constant-black` · 36% | `atlas.gunmetal.constant-black` · 64% |
+| `terrain.terrain-supplementary` | `atlas.gunmetal.50` · `#F7F9FC` | `atlas.gunmetal.950` · `#111923` |
 
-HSL записан в порядке `H°, S%, L%`; в RGB указаны значения каналов от 0 до 255. Это исходные варианты цветов: контраст в интерфейсных сценариях ещё не проверялся.
+### Заливки
 
-### Blue
+| Переменная | daylight | moonlight |
+| --- | --- | --- |
+| `background.neutral-solid` | `atlas.gunmetal.800` · `#2C3746` | `atlas.gunmetal.100` · `#EEF2F7` |
+| `background.neutral-soft` | `atlas.gunmetal.100` · `#EEF2F7` | `atlas.gunmetal.800` · `#2C3746` |
+| `background.brand-solid` | `atlas.brand-blue-velvet.600` · `#2056DF` | `atlas.brand-blue-velvet.600` · `#2056DF` |
+| `background.brand-soft` | `atlas.brand-blue-velvet.100` · `#E5EDFF` | `atlas.brand-blue-velvet.900` · `#112455` |
+| `background.accent-solid` | `atlas.deep-terracotta.600` · `#F0740F` | `atlas.deep-terracotta.500` · `#F99543` |
+| `background.accent-soft` | `atlas.deep-terracotta.100` · `#FFF1E5` | `atlas.deep-terracotta.900` · `#5A2F0C` |
+| `background.positive-solid` | `atlas.belgium-mint.700` · `#1FAD5C` | `atlas.belgium-mint.600` · `#24DB73` |
+| `background.positive-soft` | `atlas.belgium-mint.100` · `#E8FCF1` | `atlas.belgium-mint.950` · `#0C361E` |
+| `background.negative-solid` | `atlas.deep-carmine.600` · `#E3291C` | `atlas.deep-carmine.500` · `#EF584D` |
+| `background.negative-soft` | `atlas.deep-carmine.100` · `#FFE7E5` | `atlas.deep-carmine.900` · `#551611` |
+| `background.warning-solid` | `atlas.deep-terracotta.400` · `#FFB375` | `atlas.deep-terracotta.300` · `#FFCDA3` |
+| `background.warning-soft` | `atlas.deep-terracotta.200` · `#FFE3CC` | `atlas.deep-terracotta.950` · `#381F0A` |
+| `background.constantly-white` | `atlas.gunmetal.constant-white` · `#FFFFFF` | `atlas.gunmetal.constant-white` · `#FFFFFF` |
+| `background.constantly-black` | `atlas.gunmetal.constant-black` · `#090E14` | `atlas.gunmetal.constant-black` · `#090E14` |
 
-Основная сапфировая шкала.
+### Текст и иконки
 
-| Переменная | Тон | HSL | RGB | HEX |
-|---|---:|---|---|---|
-| `blue/50` | 50 | 222, 100%, 98% | 245, 248, 255 | #F5F8FF |
-| `blue/100` | 100 | 222, 100%, 95% | 229, 237, 255 | #E5EDFF |
-| `blue/200` | 200 | 224, 100%, 90% | 204, 218, 255 | #CCDAFF |
-| `blue/300` | 300 | 223, 100%, 82% | 163, 189, 255 | #A3BDFF |
-| `blue/400` | 400 | 223, 100%, 73% | 117, 156, 255 | #759CFF |
-| `blue/500` | 500 | 223, 88%, 62% | 73, 121, 243 | #4979F3 |
-| `blue/600` | 600 | 223, 75%, 50% | 32, 86, 223 | #2056DF |
-| `blue/700` | 700 | 223, 72%, 40% | 29, 70, 175 | #1D46AF |
-| `blue/800` | 800 | 223, 70%, 30% | 23, 53, 130 | #173582 |
-| `blue/900` | 900 | 223, 67%, 20% | 17, 36, 85 | #112455 |
-| `blue/950` | 950 | 223, 64%, 13% | 12, 24, 55 | #0C1837 |
+| Переменная | daylight | moonlight |
+| --- | --- | --- |
+| `content.primary` | `atlas.gunmetal.800` · `#2C3746` | `atlas.gunmetal.100` · `#EEF2F7` |
+| `content.secondary` | `atlas.gunmetal.600` · `#5B687A` | `atlas.gunmetal.300` · `#C5CEDA` |
+| `content.brand` | `atlas.brand-blue-velvet.600` · `#2056DF` | `atlas.brand-blue-velvet.500` · `#4979F3` |
+| `content.accent` | `atlas.deep-terracotta.600` · `#F0740F` | `atlas.deep-terracotta.500` · `#F99543` |
+| `content.positive` | `atlas.belgium-mint.800` · `#188146` | `atlas.belgium-mint.400` · `#87EDB3` |
+| `content.negative` | `atlas.deep-carmine.700` · `#B1251B` | `atlas.deep-carmine.300` · `#FFA9A3` |
+| `content.inverted` | `atlas.gunmetal.constant-white` · `#FFFFFF` | `atlas.gunmetal.constant-black` · `#090E14` |
+| `content.tertiary` | `atlas.gunmetal.500` · `#78869A` | `atlas.gunmetal.400` · `#9EAABA` |
+| `content.disabled` | `atlas.gunmetal.300` · `#C5CEDA` | `atlas.gunmetal.600` · `#5B687A` |
+| `content.warning` | `atlas.deep-terracotta.800` · `#8A460F` | `atlas.deep-terracotta.300` · `#FFCDA3` |
+| `content.on-neutral` | `atlas.gunmetal.constant-white` · `#FFFFFF` | `atlas.gunmetal.constant-black` · `#090E14` |
+| `content.on-brand` | `atlas.gunmetal.constant-white` · `#FFFFFF` | `atlas.gunmetal.constant-white` · `#FFFFFF` |
+| `content.on-positive` | `atlas.gunmetal.900` · `#1B2532` | `atlas.gunmetal.800` · `#2C3746` |
+| `content.on-negative` | `atlas.gunmetal.constant-white` · `#FFFFFF` | `atlas.gunmetal.900` · `#1B2532` |
+| `content.on-warning` | `atlas.gunmetal.800` · `#2C3746` | `atlas.gunmetal.800` · `#2C3746` |
+| `content.on-accent` | `atlas.gunmetal.900` · `#1B2532` | `atlas.gunmetal.800` · `#2C3746` |
+| `content.constantly-white` | `atlas.gunmetal.constant-white` · `#FFFFFF` | `atlas.gunmetal.constant-white` · `#FFFFFF` |
+| `content.constantly-black` | `atlas.gunmetal.constant-black` · `#090E14` | `atlas.gunmetal.constant-black` · `#090E14` |
 
-### Orange
+### Обводки
 
-Яркая тёплая шкала для акцентов.
+| Переменная | daylight | moonlight |
+| --- | --- | --- |
+| `border.subtle` | `#1B2532` · 6% | `#F7F9FC` · 5% |
+| `border.default` | `#1B2532` · 10% | `#F7F9FC` · 8% |
+| `border.strong` | `#1B2532` · 16% | `#F7F9FC` · 13% |
 
-| Переменная | Тон | HSL | RGB | HEX |
-|---|---:|---|---|---|
-| `orange/50` | 50 | 24, 100%, 98% | 255, 249, 245 | #FFF9F5 |
-| `orange/100` | 100 | 28, 100%, 95% | 255, 241, 229 | #FFF1E5 |
-| `orange/200` | 200 | 27, 100%, 90% | 255, 227, 204 | #FFE3CC |
-| `orange/300` | 300 | 27, 100%, 82% | 255, 205, 163 | #FFCDA3 |
-| `orange/400` | 400 | 27, 100%, 73% | 255, 179, 117 | #FFB375 |
-| `orange/500` | 500 | 27, 94%, 62% | 249, 149, 67 | #F99543 |
-| `orange/600` | 600 | 27, 88%, 50% | 240, 116, 15 | #F0740F |
-| `orange/700` | 700 | 27, 84%, 40% | 188, 93, 16 | #BC5D10 |
-| `orange/800` | 800 | 27, 80%, 30% | 138, 70, 15 | #8A460F |
-| `orange/900` | 900 | 27, 76%, 20% | 90, 47, 12 | #5A2F0C |
-| `orange/950` | 950 | 27, 70%, 13% | 56, 31, 10 | #381F0A |
+### Эффекты
 
-### Red
+| Переменная | daylight | moonlight |
+| --- | --- | --- |
+| `effect.glass` | `#FFFFFF` · 68% | `#1B2532` · 72% |
+| `effect.blur` | 24 px | 24 px |
 
-Ошибки и опасные действия.
+## Что проверить в макете
 
-| Переменная | Тон | HSL | RGB | HEX |
-|---|---:|---|---|---|
-| `red/50` | 50 | 0, 100%, 98% | 255, 245, 245 | #FFF5F5 |
-| `red/100` | 100 | 5, 100%, 95% | 255, 231, 229 | #FFE7E5 |
-| `red/200` | 200 | 4, 100%, 90% | 255, 207, 204 | #FFCFCC |
-| `red/300` | 300 | 4, 100%, 82% | 255, 169, 163 | #FFA9A3 |
-| `red/400` | 400 | 4, 100%, 73% | 255, 126, 117 | #FF7E75 |
-| `red/500` | 500 | 4, 84%, 62% | 239, 88, 77 | #EF584D |
-| `red/600` | 600 | 4, 78%, 50% | 227, 41, 28 | #E3291C |
-| `red/700` | 700 | 4, 74%, 40% | 177, 37, 27 | #B1251B |
-| `red/800` | 800 | 4, 70%, 30% | 130, 30, 23 | #821E17 |
-| `red/900` | 900 | 4, 67%, 20% | 85, 22, 17 | #551611 |
-| `red/950` | 950 | 3, 61%, 13% | 54, 15, 13 | #360F0D |
+Проверьте текст, иконки и контур фокуса на реальной поверхности в обеих темах. Для полупрозрачных слоёв учитывайте фон под ними. У `terrain.terrain-fog` меняется непрозрачность, у `effect.glass` меняются и цвет, и непрозрачность.
 
-### Success
+Особое внимание уделите [кнопке Accent](../components/button.md). У неё белая подпись, а семантический цвет `content.on-accent` в обеих темах тёмный. Проверьте контраст фактической пары перед публикацией.
 
-Успешные действия и подтверждения.
-
-| Переменная | Тон | HSL | RGB | HEX |
-|---|---:|---|---|---|
-| `success/50` | 50 | 142, 80%, 98% | 246, 254, 249 | #F6FEF9 |
-| `success/100` | 100 | 147, 77%, 95% | 232, 252, 241 | #E8FCF1 |
-| `success/200` | 200 | 146, 76%, 90% | 210, 249, 227 | #D2F9E3 |
-| `success/300` | 300 | 146, 76%, 82% | 174, 244, 204 | #AEF4CC |
-| `success/400` | 400 | 146, 74%, 73% | 135, 237, 179 | #87EDB3 |
-| `success/500` | 500 | 146, 72%, 62% | 88, 228, 149 | #58E495 |
-| `success/600` | 600 | 146, 72%, 50% | 36, 219, 115 | #24DB73 |
-| `success/700` | 700 | 146, 70%, 40% | 31, 173, 92 | #1FAD5C |
-| `success/800` | 800 | 146, 69%, 30% | 24, 129, 70 | #188146 |
-| `success/900` | 900 | 146, 67%, 20% | 17, 85, 47 | #11552F |
-| `success/950` | 950 | 146, 64%, 13% | 12, 54, 30 | #0C361E |
-
-### Graphite
-
-Холодная графитовая шкала с лёгким синим подтоном.
-
-| Переменная | Тон | HSL | RGB | HEX |
-|---|---:|---|---|---|
-| `graphite/50` | 50 | 210, 20%, 98% | 249, 250, 251 | #F9FAFB |
-| `graphite/100` | 100 | 200, 14%, 96% | 243, 245, 246 | #F3F5F6 |
-| `graphite/200` | 200 | 220, 15%, 92% | 232, 234, 238 | #E8EAEE |
-| `graphite/300` | 300 | 216, 14%, 86% | 214, 218, 224 | #D6DAE0 |
-| `graphite/400` | 400 | 216, 13%, 77% | 189, 195, 204 | #BDC3CC |
-| `graphite/500` | 500 | 217, 13%, 66% | 157, 166, 180 | #9DA6B4 |
-| `graphite/600` | 600 | 215, 13%, 53% | 120, 133, 151 | #788597 |
-| `graphite/700` | 700 | 214, 14%, 40% | 88, 100, 116 | #586474 |
-| `graphite/800` | 800 | 215, 15%, 29% | 63, 72, 85 | #3F4855 |
-| `graphite/900` | 900 | 216, 15%, 19% | 41, 47, 56 | #292F38 |
-| `graphite/950` | 950 | 216, 18%, 11% | 23, 27, 33 | #171B21 |
-
-### Gray
-
-Холодная нейтральная шкала — основа для будущих переменных Surface.
-
-| Переменная | Тон | HSL | RGB | HEX |
-|---|---:|---|---|---|
-| `gray/0` | 0 | 0, 0%, 100% | 255, 255, 255 | #FFFFFF |
-| `gray/50` | 50 | 216, 45%, 98% | 247, 249, 252 | #F7F9FC |
-| `gray/100` | 100 | 213, 36%, 95% | 238, 242, 247 | #EEF2F7 |
-| `gray/200` | 200 | 214, 31%, 90% | 221, 228, 237 | #DDE4ED |
-| `gray/300` | 300 | 214, 22%, 81% | 197, 206, 218 | #C5CEDA |
-| `gray/400` | 400 | 214, 17%, 67% | 158, 170, 186 | #9EAABA |
-| `gray/500` | 500 | 215, 14%, 54% | 120, 134, 154 | #78869A |
-| `gray/600` | 600 | 215, 15%, 42% | 91, 104, 122 | #5B687A |
-| `gray/700` | 700 | 215, 18%, 31% | 65, 77, 94 | #414D5E |
-| `gray/800` | 800 | 215, 23%, 22% | 44, 55, 70 | #2C3746 |
-| `gray/900` | 900 | 214, 30%, 15% | 27, 37, 50 | #1B2532 |
-| `gray/950` | 950 | 213, 35%, 10% | 17, 25, 35 | #111923 |
-| `gray/1000` | 1000 | 213, 38%, 6% | 9, 14, 20 | #090E14 |
-
-## Возможные семантические роли
-
-Это рекомендации по использованию, а не созданные семантические переменные:
-
-- Основной цвет и интерактивные элементы: `blue/600`; наведение или нажатие: `blue/700`.
-- Ошибка: `red/600`; успех: `success/700`.
-- Для будущих поверхностей: фон `gray/50`, приподнятая поверхность `gray/0`, вторичный фон `gray/100`, граница `gray/200`.
-- Для будущего текста: вторичный `gray/600`, основной `gray/900`.
-
-## Доступность и статус
-
-Не передавайте состояние только цветом. Прежде чем утвердить эти оттенки, проверьте контраст текста и графики во всех темах, видимость фокуса на соседних поверхностях и сочетания цветов в компонентах. Запишите результаты и внесённые изменения здесь.
-
-## Переменные в Figma
-
-- Коллекция: `Base`, режим: `Value`.
-- Переменные: 68 цветовых примитивов.
-- Цветные образцы на странице «Цветовая палитра» связаны с соответствующими переменными.
-- Семантические переменные Surface и алиасы для тёмной темы пока не созданы.
+[Переменные](variables.md) · [Доступность](../guides/accessibility.md)
