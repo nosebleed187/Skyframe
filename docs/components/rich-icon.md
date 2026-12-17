@@ -1,6 +1,6 @@
 # rich icon
 
-**Черновик** · [Открыть в Figma](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=137-10333) · Проверено 13 декабря 2026 года
+**Черновик** · [Открыть в Figma](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=137-10333) · Проверено 13 декабря 2026 года
 
 RichIcon даёт иконке, аватару или логотипу общий контейнер. Размер исходного компонента — 64 × 64 px. Для действия с подписью под изображением используйте [ButtonVertical](button-vertical.md).
 

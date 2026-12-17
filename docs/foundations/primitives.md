@@ -1,6 +1,6 @@
 # Примитивы
 
-**Черновик** · Сверено с Figma 13 декабря 2026 года. [Отступы](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=88-67) · [Скругления](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=89-224) · [Размеры](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=93-512) · [Типографика](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=77-725)
+**Черновик** · Сверено с Figma 13 декабря 2026 года. [Отступы](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=88-67) · [Скругления](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=89-224) · [Размеры](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=93-512) · [Типографика](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=77-725)
 
 ## Шаг и шкалы
 

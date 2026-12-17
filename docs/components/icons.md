@@ -1,6 +1,6 @@
 # иконки
 
-**Черновик** · [Открыть в Figma](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=43-484) · Проверено 13 декабря 2026 года
+**Черновик** · [Открыть в Figma](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=43-484) · Проверено 13 декабря 2026 года
 
 В библиотеке 20 иконок с префиксом `skyframe/`. Контейнер — 24 × 24 px, рабочая область — 20 × 20 px. По краям оставлено 2 px.
 

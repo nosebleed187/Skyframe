@@ -1,6 +1,6 @@
 # input
 
-**Черновик** · [Открыть в Figma](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=174-30211) · Проверено 13 декабря 2026 года
+**Черновик** · [Открыть в Figma](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=174-30211) · Проверено 13 декабря 2026 года
 
 Однострочное поле для ввода имени, номера телефона или суммы. В текущем наборе Figma исходный размер составляет 328 × 56 px. У слоя `bg` радиус 20 px и заливка `background.neutral-soft`.
 

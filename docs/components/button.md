@@ -1,6 +1,6 @@
 # button
 
-**Черновик** · [Открыть в Figma](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=149-18566) · Проверено 14 декабря 2026 года
+**Черновик** · [Открыть в Figma](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=149-18566) · Проверено 14 декабря 2026 года
 
 Кнопка запускает действие. В форме перевода назовите и действие, и сумму — «Перевести 2 500 ₽». Для перехода к следующему шагу достаточно «Продолжить».
 
@@ -17,11 +17,11 @@
 
 **Размер 16 используем редко. Согласуйте его применение с командой дизайн-системы.**
 
-Например, поставьте [кнопку поиска рядом с полем ввода](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=189-661) в одной строке. Задайте кнопке размер 64 × 64 px, оставьте одну иконку и отключите `hasLabel` и `hasSubtitle`. Для основного действия с текстом используйте размер 14.
+Например, поставьте [кнопку поиска рядом с полем ввода](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=189-661) в одной строке. Задайте кнопке размер 64 × 64 px, оставьте одну иконку и отключите `hasLabel` и `hasSubtitle`. Для основного действия с текстом используйте размер 14.
 
 Один шаг Size равен 4 px. Высота слоя `text-wrap` и ограничение `max-height` кнопки связаны с одной переменной из device. Для размера 16 это `size-unit.16` (64 px), для остальных — `size-unit.14`, `size-unit.12` и `size-unit.10`. При растяжении по ширине радиус сохраняется. Размеры 16 и 14 используют `radius.5`, размер 12 — `radius.4`, размер 10 — `radius.3`.
 
-[Примеры в Figma](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=154-1600) · [Устройство кнопки](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=157-449)
+[Примеры в Figma](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=154-1600) · [Устройство кнопки](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=157-449)
 
 ## Роль действия
 

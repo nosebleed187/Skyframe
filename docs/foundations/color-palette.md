@@ -1,6 +1,6 @@
 # Цветовая палитра
 
-**Черновик** · Сверено с Figma 13 декабря 2026 года. [Палитра](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=12-2) · [Семантические цвета](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=74-62)
+**Черновик** · Сверено с Figma 13 декабря 2026 года. [Палитра](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=12-2) · [Семантические цвета](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=74-62)
 
 В коллекции **theme** 100 переменных. Из них 58 задают исходные цвета, 41 описывает цвет по назначению, одна задаёт радиус размытия. Основной синий Skyframe — `atlas.brand-blue-velvet.600` (`#2056DF`).
 

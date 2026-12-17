@@ -2,7 +2,7 @@
 
 **Черновик** · Сверено с Figma 13 декабря 2026 года.
 
-Skyframe — дизайн-система для мобильных B2C-интерфейсов. В [Figma](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=6-2) хранятся компоненты, стили и переменные. В GitHub собраны правила применения, примеры и известные ограничения.
+Skyframe — дизайн-система для мобильных B2C-интерфейсов. В [Figma](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=6-2) хранятся компоненты, стили и переменные. В GitHub собраны правила применения, примеры и известные ограничения.
 
 ## Как устроены связи
 
@@ -18,14 +18,14 @@ Skyframe — дизайн-система для мобильных B2C-инте�
 ## Независимые режимы
 
 - **theme** переключает светлую и тёмную темы. В [палитре](color-palette.md) есть значения для обеих.
-- **device** выбирает размер экрана и [сетку](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=94-88). Шкалы размеров и [типографика](primitives.md) общие для всех устройств.
+- **device** выбирает размер экрана и [сетку](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=94-88). Шкалы размеров и [типографика](primitives.md) общие для всех устройств.
 - **platform** задаёт размеры телефонов и планшетов Android, Apple и Web. Выбранная платформа сохраняется при смене ориентации.
 
 [Таблица размеров и настройка фрейма](variables.md) охватывает все 12 сочетаний устройства и платформы.
 
 ## Документация компонентов
 
-В [каталоге](../components/README.md) выберите компонент по задаче. На странице Button в Figma блок [componentView](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=154-1600) показывает примеры использования, а [anatomy](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=157-449) объясняет, как связаны слои и переменные.
+В [каталоге](../components/README.md) выберите компонент по задаче. На странице Button в Figma блок [componentView](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=154-1600) показывает примеры использования, а [anatomy](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=157-449) объясняет, как связаны слои и переменные.
 
 ## Изменение системы
 

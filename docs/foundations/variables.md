@@ -1,6 +1,6 @@
 # Переменные
 
-**Черновик** · Сверено с Figma 13 декабря 2026 года. [Файл Skyframe](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=74-62)
+**Черновик** · Сверено с Figma 13 декабря 2026 года. [Файл Skyframe](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=74-62)
 
 В Figma 186 локальных переменных. В документации путь записан через точку. Например, `background.brand-solid` соответствует `background/brand-solid` в коллекции theme.
 
@@ -57,7 +57,7 @@
 | tablet-landscape | 12 · `spacing.3` | 32 · `spacing.8` | 16 · `spacing.4` |
 | desktop | 12 · `spacing.3` | 64 · `spacing.16` | 24 · `spacing.6` |
 
-У `grid.columns` ссылка на spacing задаёт количество колонок. У `grid.margin` и `grid.gutter` результат измеряется в пикселях. [Сетка в Figma](https://www.figma.com/design/2T2bRrwX4tnETUc2JxWCQq/Skyframe-UI-Kit?node-id=94-88).
+У `grid.columns` ссылка на spacing задаёт количество колонок. У `grid.margin` и `grid.gutter` результат измеряется в пикселях. [Сетка в Figma](https://www.figma.com/design/WExctqyCMCHHRngdeZOt5o/Skyframe-UI-Kit?node-id=94-88).
 
 ## Остальные переменные device
 
